@@ -73,7 +73,6 @@ fresh public-API Flutter macOS and Web consumers and observes actual socket
 closure after timeout, caller abort, and response-stream cancellation. Its
 version/target scope is explicit. Other Flutter targets/build modes and browser
 HTTP/2 streaming uploads remain gates in the [1.0 roadmap](roadmap.md).
-Oxy's RFC850 Retry-After normalization works independently of build-hook
-overlay ordering, and application probes require correct retry behavior on
-the first compilation. This does not fix Patchwork's cold native resolution
-gap or qualify upstream parser/cookie contracts; those remain separate gates.
+Oxy normalizes RFC850 `Retry-After` dates before calling `http_parser`.
+This keeps the complete 50-year cutoff, including the month, day and time.
+The application probes check the first compilation with ordinary pub resolution.

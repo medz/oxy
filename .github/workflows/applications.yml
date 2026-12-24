@@ -7,8 +7,6 @@ on:
       - '.github/workflows/applications.yml'
       - 'pubspec.*'
       - 'hook/**'
-      - 'patches/**'
-      - 'patchwork.yaml'
   push:
     branches: [main]
     paths:
@@ -17,8 +15,6 @@ on:
       - '.github/workflows/applications.yml'
       - 'pubspec.*'
       - 'hook/**'
-      - 'patches/**'
-      - 'patchwork.yaml'
   workflow_dispatch:
 permissions:
   contents: read

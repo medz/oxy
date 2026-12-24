@@ -1,7 +1,7 @@
 import 'package:http_parser/http_parser.dart' show parseHttpDate;
 
-// Normalize only RFC850 to the unambiguous four-digit HTTP-date format. This
-// keeps Retry-After independent of when a host applies dependency overlays.
+// http_parser 4.1.3 compares calendar years for RFC850. Retry-After needs the
+// complete 50-year cutoff, so resolve the year before parsing the HTTP date.
 final _rfc850 = RegExp(
   r'^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday), '
   r'(\d{2})-(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)-(\d{2}) '

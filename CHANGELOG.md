@@ -1,3 +1,12 @@
+## 0.7.3
+
+### Changed
+
+- Upgraded to `http_parser` 4.1.3 and removed the Patchwork build hook,
+  dependency and RFC850 overlay ([#80](https://github.com/medz/oxy/issues/80)).
+  Oxy still resolves two-digit `Retry-After` years using the full timestamp
+  at the 50-year boundary. The minimum SDK remains Dart 3.12.
+
 ## 0.7.2
 
 ### Fixed

@@ -75,8 +75,7 @@ by pipeline regressions before being frozen.
 
 Retain executable examples and freeze the complete export/default/error/hook
 surface, including upstream types. Decide JSON body-error handling deliberately.
-Resolve cold macOS automatic dependency-overlay qualification; qualify
-additional Flutter targets/build modes and browser streaming uploads
+Qualify additional Flutter targets, build modes and browser streaming uploads
 before making corresponding platform promises. The application fixtures now
 provide reproducible macOS and Web transport/resource evidence without
 replacing the package/archive consumer gate.
