@@ -28,14 +28,10 @@ Each Flutter step has a 900-second timeout, configurable with `--step-timeout`.
 A timed-out step logs its name, returns code 124, and stops its process group;
 the runner also stops its owned server/driver on exit.
 
-Oxy normalizes RFC850 Retry-After dates internally, so its public retry policy
-does not depend on automatic overlay ordering. Fresh macOS first-compilation
-tests must pass with ordinary pub resolution. A separate Patchwork integration
-gap remains: the native compiler can read the original `http_parser` before
-the hook replaces package resolution. This fixture qualifies Oxy retry behavior,
-not other consumers of that parser (including upstream cookie types). The
-dependency overlay and its retirement plan remain in place. Do not warm/retry
-the app and call that a cold-build pass.
+The application must honor RFC850 `Retry-After` dates on the first compilation
+with ordinary pub resolution. Oxy handles the precise 50-year cutoff itself.
+This checks Oxy's retry policy. Other consumers of `http_parser` need their
+own contract tests.
 
 ```sh
 python3 tool/qualification/run.py \
@@ -55,7 +51,7 @@ timeout on macOS; the source candidate must pass.
 Inspect `logs/outcomes.json`, platform logs, `wire-server.log`, the resolved
 lockfile, and package configurations before/after the build. A source run does
 not count as hosted artifact qualification. Hosted runs use ordinary pub
-resolution with no manual overlay or dependency override.
+resolution with no dependency override.
 
 ## Scope
 

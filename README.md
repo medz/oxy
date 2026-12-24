@@ -69,7 +69,7 @@ Choose Oxy when you want:
 ## Quick Start
 
 Oxy requires Dart 3.12 or newer, including Flutter SDKs that bundle Dart 3.12
-or newer. This matches the minimum SDK of its required Patchwork dependency.
+or newer.
 
 ```sh
 dart pub add oxy

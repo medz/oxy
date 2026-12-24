@@ -17,12 +17,12 @@ A missing qualification is not evidence of a runtime defect.
 | Area | Current evidence | Required before 1.0 |
 | --- | --- | --- |
 | Default request cost | Real loopback suites cover five payload/transfer scenarios; #76 remains open. | Measure narrow changes with default policies enabled, preserve behavior, and compare small requests and 64KiB transfers. |
-| Minimum SDK | Published 0.7.0 declares Dart 3.12, matching `patchwork 0.5.0`; fresh hosted consumers passed minimum/stable checks. | Retain effective minimum/stable checks. |
+| Minimum SDK | Dart 3.12 remains the minimum for Oxy 0.7.x. | Retain minimum and stable SDK checks. |
 | Public API | 0.3–0.6 deliberately changed core, middleware, headers, cookies, and bodies. The [contract baseline](api-contracts.md) records defaults, state/ownership, upstream exports, lazy-body hooks, and the JSON error boundary. | Explicitly decide remaining error/export contracts before freezing; document any final changes with migration examples. |
 | Platform promises | VM/Node/Chrome Dart tests and real loopback HTTP regressions are complemented by [fresh Flutter macOS/Web applications](../tool/qualification/README.md) and observable socket closure. | Qualify additional promised Flutter targets/build modes, packaged browser artifacts, and supported streaming-upload paths; preserve exact version/target evidence. |
 | Capability metadata | Development flags match native configuration inputs and Web's request-streaming probe. | Keep feature claims aligned with the supported API and runtime. |
 | Release metadata | Published 0.7.0 uses `oxy`; fresh hosted consumers verified application/header overrides. | Retain the version-independent default and verify package/version metadata for each release. |
-| Dependency overlays | Fresh hosted Dart consumers passed automatic RFC850 overlay checks on minimum/stable SDKs. Cold Flutter macOS compilation can use the original parser before the final mapping is updated. Oxy's own Retry-After normalization avoids that ordering dependency. | Qualify remaining upstream parser/cookie contracts and retain provider patches. [#80](https://github.com/medz/oxy/issues/80) separately tracks removal only after an upstream release is verified. |
+| HTTP date parsing | [#80](https://github.com/medz/oxy/issues/80) removes the overlay. Oxy keeps its precise RFC850 cutoff with `http_parser` 4.1.3. | Verify upstream parser and cookie contracts independently. |
 
 ## Small release sequence
 
@@ -43,7 +43,7 @@ A missing qualification is not evidence of a runtime defect.
    artifact. Ship 1.0 only when all gates below pass; a candidate label alone
    does not establish stability.
 
-Dependency changes to `ht`, `ocookie`, or `patchwork` must be evaluated against
+Dependency changes to `ht`, `ocookie`, or `http_parser` must be evaluated against
 their exposed contracts and other consumers rather than bundled into a client
 optimization. Existing 0.6.0-compatible performance fixes can use patch
 releases; a new SDK floor or public contract change needs a minor release.
@@ -59,8 +59,7 @@ releases; a new SDK floor or public contract change needs a minor release.
   policy-enabled paths.
 - Checked examples and fresh Flutter/native/browser consumers use the public
   API without repository-only setup.
-- The package passes the publication dry-run after developer overlays are
-  undone. A fresh hosted consumer verifies the published version and automatic
-  overlay behavior independently of the development checkout.
+- The package passes the publication dry-run. A fresh hosted consumer verifies
+  the published version with ordinary dependency resolution.
 - The 1.0 changelog includes migration guidance from the final 0.x release,
   and all known release-blocking defects are resolved.
